@@ -7,5 +7,15 @@ resource "azurerm_virtual_hub_ip" "virtual_hub_ips" {
   virtual_hub_id               = each.value.virtual_hub_id
   private_ip_address           = each.value.private_ip_address
   private_ip_allocation_method = each.value.private_ip_allocation_method
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

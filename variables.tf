@@ -9,6 +9,11 @@ Required:
 Optional:
     - private_ip_address
     - private_ip_allocation_method
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +23,12 @@ EOT
     virtual_hub_id               = string
     private_ip_address           = optional(string)
     private_ip_allocation_method = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
